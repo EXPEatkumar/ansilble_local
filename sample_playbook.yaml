@@ -1,0 +1,19 @@
+- name: Example playbook for localhost
+  hosts: local
+  tasks:
+    - name: Print a message
+      ansible.builtin.debug:
+        msg: "Hello, Ansible is runnig!"
+
+    - name: Create a test file.
+      ansible.builtin.file:
+        path: ./ansibletest_file.txt
+        state: touch
+
+    - name: Execute the shell script locally.
+      ansible.builtin.script: ./hello_world_script.sh
+      register : output
+    
+    - name: Show output
+      ansible.builtin.debug:
+        var: output.stdout_lines
